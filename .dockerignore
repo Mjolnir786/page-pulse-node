@@ -1,0 +1,10 @@
+.git
+.github
+node_modules
+coverage
+tests
+*.test.js
+README.md
+.eslintrc*
+eslint.config.js
+jest.config.js
