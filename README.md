@@ -10,7 +10,15 @@ Built for the Digital Heroes SDE qualification task (Task A). This is the
 Node/Express implementation — see the Python/FastAPI version for an
 equivalent build in that stack.
 
-🔗 **Live App:** [https://page-pulse-node.onrender.com](https://page-pulse-node.onrender.com)
+🔗 **Live App:** [https://page-pulse-node.onrender.com](https://page-pulse-node.onrender.com)  
+📐 **Task B Architecture Document:** [ARCHITECTURE.md](ARCHITECTURE.md) | [Live Architecture Reader](https://page-pulse-node.onrender.com/architecture)
+
+## Task B - Design for Scale Summary
+The high-scale architecture specification for scaling to **10,000+ daily audits** and **500 concurrent request bursts** is fully documented in [ARCHITECTURE.md](ARCHITECTURE.md). Key highlights include:
+- **Asynchronous Queueing**: BullMQ + Redis task queues for burst buffering and dynamic worker pod auto-scaling.
+- **Technology Decisions (TDR)**: Justification for BullMQ, Redis Cluster, PostgreSQL, and Node.js `undici` socket pool.
+- **Failure Mode Protections**: Host-level Circuit Breakers, Single-Flight Redis locks (Cache Stampede protection), and Adaptive Rate Limiting.
+- **Observability & Automated Rollback**: SLO targets, Prometheus alert thresholds, and Blue/Green canary rollback triggers.
 
 ## Why it's built this way
 

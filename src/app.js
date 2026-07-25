@@ -318,6 +318,11 @@ export function createApp() {
         <div class="path">/v1/cache/stats</div>
         <div class="desc">Cache hit/miss statistics</div>
       </a>
+      <a class="card" href="/architecture" target="_blank" id="card-arch">
+        <span class="method get" style="background: rgba(236,72,153,.18); color: #f472b6;">TASK B</span>
+        <div class="path">/architecture</div>
+        <div class="desc">High-Scale System Architecture &amp; TDR</div>
+      </a>
       <div class="card post-card" id="card-audit" onclick="openModal()">
         <span class="method post">POST</span>
         <div class="path">/v1/audits</div>
@@ -397,6 +402,276 @@ export function createApp() {
         if (e.key === 'Enter') runAudit();
       });
     });
+  </script>
+</body>
+</html>`);
+  });
+
+  app.get("/architecture", (req, res) => {
+    res.setHeader("Content-Type", "text/html");
+    res.send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PagePulse – Task B High-Scale Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      color: #e2e8f0;
+      line-height: 1.65;
+      padding: 0;
+      margin: 0;
+    }
+    header {
+      background: rgba(17, 17, 31, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      position: sticky; top: 0; z-index: 10;
+      padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    header h1 { font-size: 1.2rem; font-weight: 700; color: #a5b4fc; }
+    header a.back-link { color: #94a3b8; text-decoration: none; font-size: .85rem; font-weight: 600; }
+    header a.back-link:hover { color: #6366f1; }
+
+    .container {
+      max-width: 1000px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(236,72,153,.15);
+      border: 1px solid rgba(236,72,153,.35);
+      color: #f472b6;
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: .3rem .8rem; border-radius: 999px; margin-bottom: 1rem;
+    }
+
+    h1.title { font-size: 2.5rem; font-weight: 900; margin-bottom: 1rem; color: #f8fafc; }
+    p.lead { font-size: 1.1rem; color: #94a3b8; margin-bottom: 2.5rem; }
+
+    h2 { font-size: 1.5rem; color: #a5b4fc; margin: 2.5rem 0 1rem; padding-bottom: .4rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+    h3 { font-size: 1.15rem; color: #cbd5e1; margin: 1.8rem 0 .8rem; }
+
+    p, li { color: #94a3b8; font-size: .95rem; margin-bottom: .8rem; }
+    ul { padding-left: 1.4rem; }
+
+    .diagram-box {
+      background: #11111f;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      display: flex; justify-content: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      background: rgba(255,255,255,.02);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    th, td { padding: .85rem 1rem; text-align: left; font-size: .88rem; }
+    th { background: rgba(99,102,241,.12); color: #cbd5e1; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,.08); }
+    td { border-bottom: 1px solid rgba(255,255,255,.05); color: #94a3b8; }
+    tr:last-child td { border-bottom: none; }
+
+    code { font-family: 'Fira Code', monospace; background: rgba(99,102,241,.12); color: #a5b4fc; padding: .15rem .4rem; border-radius: 4px; font-size: .85rem; }
+
+    .callout {
+      background: rgba(99,102,241,.08);
+      border-left: 4px solid #6366f1;
+      padding: 1.2rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.5rem 0;
+    }
+    .callout h4 { color: #a5b4fc; margin-bottom: .4rem; font-size: .95rem; }
+    .callout p { margin: 0; font-size: .9rem; }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid rgba(255,255,255,.06);
+      font-size: .85rem; color: #475569;
+      margin-top: 4rem;
+    }
+    footer a { color: #6366f1; text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PagePulse</h1>
+    <a href="/" class="back-link">← Back to Live Demo</a>
+  </header>
+
+  <div class="container">
+    <div class="badge">TASK B - ARCHITECTURE SPECIFICATION</div>
+    <h1 class="title">Designing PagePulse for Scale</h1>
+    <p class="lead">System design blueprint for handling 10,000+ daily audits, 500 concurrent request bursts, and strict SLAs.</p>
+
+    <h2>1. System Architecture &amp; Data Flow</h2>
+    <p>To support high concurrency and isolate burst traffic from backend execution workers, PagePulse decouples synchronous HTTP intake from asynchronous audit processing using an event-driven queueing pattern.</p>
+
+    <div class="diagram-box">
+      <pre class="mermaid">
+flowchart TD
+    Client([Client / API Consumer]) -->|HTTP POST /v1/audits| LB[Cloud Load Balancer / Ingress]
+    LB --> Gateways[API Gateway / Ingress Cluster - Express.js]
+    
+    subgraph Edge & Validation Layer
+        Gateways -->|1. Check Rate Limit| RedisCache[(Redis Cluster)]
+        Gateways -->|2. Check Cache Hit| RedisCache
+    end
+    
+    Gateways -->|Cache Hit: Return Immediate JSON| Client
+    
+    subgraph Asynchronous Execution Layer
+        Gateways -->|Cache Miss: Enqueue Task| Queue[Redis / BullMQ Queue]
+        Queue --> Worker1[Audit Worker Node 1]
+        Queue --> Worker2[Audit Worker Node 2]
+        Queue --> WorkerN[Audit Worker Node N - Auto-scaled]
+    end
+
+    subgraph Downstream Audit Target
+        Worker1 -->|HTTP/HTTPS Audit| ExternalTarget[Target Website / URL]
+        Worker2 -->|HTTP/HTTPS Audit| ExternalTarget
+        WorkerN -->|HTTP/HTTPS Audit| ExternalTarget
+    end
+
+    subgraph Persistence & Telemetry Layer
+        Worker1 -->|Write Result & Set Cache| RedisCache
+        Worker1 -->|Persist Audit Record & Metrics| DB[(PostgreSQL Primary/Replica)]
+    end
+      </pre>
+    </div>
+
+    <h3>Component Summary</h3>
+    <ul>
+      <li><strong>Ingress &amp; Rate Limiting:</strong> Ingress gateway handles request validation and enforces per-client sliding window rate limits via Redis.</li>
+      <li><strong>Distributed Caching &amp; Coalescing:</strong> Prevents redundant fetches using a single-flight mutex lock in Redis.</li>
+      <li><strong>Worker Queue (BullMQ + Redis):</strong> Absorbs 500-request burst spikes and manages task allocation across dynamic auto-scaling worker nodes.</li>
+      <li><strong>PostgreSQL Telemetry Store:</strong> Persists execution history, performance audit metrics, and analytical records.</li>
+    </ul>
+
+    <h2>2. Technology Decision Record (TDR)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Chosen Technology</th>
+          <th>Rejected Alternative</th>
+          <th>Key Rationale</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Work Queue</strong></td>
+          <td><code>BullMQ + Redis</code></td>
+          <td>Apache Kafka</td>
+          <td>Sub-millisecond job scheduling with zero operational overhead; Kafka adds unnecessary cluster &amp; partition complexity for task queueing.</td>
+        </tr>
+        <tr>
+          <td><strong>Cache &amp; State</strong></td>
+          <td><code>Redis Cluster v7+</code></td>
+          <td>Memcached</td>
+          <td>Redis provides atomic Lua scripts, Pub/Sub channels for single-flight locking, and rich data structures missing in Memcached.</td>
+        </tr>
+        <tr>
+          <td><strong>Primary Database</strong></td>
+          <td><code>PostgreSQL v16+</code></td>
+          <td>MongoDB</td>
+          <td>ACID multi-document guarantees combined with JSONB support for audit telemetry logs without schema drift risk.</td>
+        </tr>
+        <tr>
+          <td><strong>Worker Runtime</strong></td>
+          <td><code>Node.js + Undici</code></td>
+          <td>Puppeteer / Selenium</td>
+          <td>Non-blocking socket pooling (~50MB RAM per worker) vs ~200MB+ per browser tab; dramatically higher audit throughput per dollar.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Failure Mode Analysis</h2>
+    <div class="callout">
+      <h4>1. Downstream Target Tarpit / Slowloris Attack</h4>
+      <p><strong>Impact:</strong> Target website holds HTTP connection open indefinitely or streams response at 1 byte/sec, consuming worker sockets.<br>
+      <strong>Mitigation:</strong> Enforce strict socket timeouts (2s connect, 5s total execution), combined with a host-level Circuit Breaker in Redis that opens after 5 consecutive failures.</p>
+    </div>
+
+    <div class="callout">
+      <h4>2. Cache Stampede (Thundering Herd)</h4>
+      <p><strong>Impact:</strong> Viral URL audit expires and 500 requests hit simultaneously for the un-cached URL.<br>
+      <strong>Mitigation:</strong> First request acquires a Redis distributed Mutex lock (<code>SET url:lock NX EX 10</code>). Subsequent requests wait on a Redis Pub/Sub channel for the single result.</p>
+    </div>
+
+    <div class="callout">
+      <h4>3. Queue Backpressure &amp; Buffer Bloat</h4>
+      <p><strong>Impact:</strong> Sudden spike exceeding worker capacity causes queue depth growth and breaches customer SLAs.<br>
+      <strong>Mitigation:</strong> HPA autoscales worker pods based on <code>bullmq_queue_depth</code> metric. Ingress returns HTTP 429 / 503 with <code>Retry-After</code> if queue depth > 2,000.</p>
+    </div>
+
+    <h2>4. Observability &amp; Rollback Plan</h2>
+    <h3>Key SLO Targets &amp; Alert Matrix</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric Name</th>
+          <th>SLO / Alert Threshold</th>
+          <th>Severity</th>
+          <th>Automated Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>http_requests_5xx_ratio</code></td>
+          <td>&gt; 1.0% over 2 min</td>
+          <td><span style="color:#ef4444; font-weight:700;">Critical</span></td>
+          <td>PagerDuty trigger + Automated Blue/Green Rollback</td>
+        </tr>
+        <tr>
+          <td><code>bullmq_queue_depth</code></td>
+          <td>&gt; 1,000 jobs over 3 min</td>
+          <td><span style="color:#f59e0b; font-weight:700;">Warning</span></td>
+          <td>Autoscale worker pod count via Kubernetes HPA</td>
+        </tr>
+        <tr>
+          <td><code>audit_p95_duration_seconds</code></td>
+          <td>&gt; 3.5 seconds</td>
+          <td><span style="color:#f59e0b; font-weight:700;">Warning</span></td>
+          <td>Inspect worker socket pool concurrency</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Deployment &amp; Rollback Mechanics</h3>
+    <p>All production deployments use a <strong>Blue/Green rollout</strong> with automated canary testing:</p>
+    <ul>
+      <li>10% traffic shifted to Green cluster for 5 minutes of automated health probing.</li>
+      <li>If <code>5xx</code> error rate exceeds 0.5% during canary phase, traffic instantly shifts back 100% to Blue cluster in &lt; 5 seconds.</li>
+    </ul>
+
+  </div>
+
+  <footer>
+    Built for <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer">Digital Heroes Training Task</a>
+  </footer>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
   </script>
 </body>
 </html>`);
