@@ -1,5 +1,7 @@
 # Page Pulse (Node / Express)
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-page--pulse--node.onrender.com-6366f1?style=for-the-badge&logo=render&logoColor=white)](https://page-pulse-node.onrender.com)
+
 A production-grade URL audit service: fetches a URL, times it, and reports
 status code, response time, content length, page title, and a handful of
 important response headers.
@@ -7,6 +9,8 @@ important response headers.
 Built for the Digital Heroes SDE qualification task (Task A). This is the
 Node/Express implementation — see the Python/FastAPI version for an
 equivalent build in that stack.
+
+🔗 **Live App:** [https://page-pulse-node.onrender.com](https://page-pulse-node.onrender.com)
 
 ## Why it's built this way
 
