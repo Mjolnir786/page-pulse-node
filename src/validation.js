@@ -13,6 +13,15 @@ import { InvalidURLError } from "./errors.js";
 // validate the *resolved* IP at connect time, not just the hostname).
 const BLOCKED_HOSTS = new Set(["localhost"]);
 const BLOCKED_SUFFIXES = [".local", ".internal"];
+// Common database / internal-service ports that shouldn't be reachable
+// via a public URL-audit tool, even on an otherwise valid hostname.
+const BLOCKED_PORTS = new Set([
+  6379,   // Redis
+  3306,   // MySQL
+  5432,   // PostgreSQL
+  27017,  // MongoDB
+  9200,   // Elasticsearch
+]);
 
 function isPrivateIPv4(octets) {
   const [a, b] = octets;
@@ -84,6 +93,12 @@ export function validateAuditUrl(rawUrl) {
 
   if (isPrivateIP(host)) {
     throw new InvalidURLError(`host '${host}' resolves to a private/internal address`);
+  }
+  if (parsed.port !== "") {
+    const portNumber = Number(parsed.port);
+    if (BLOCKED_PORTS.has(portNumber)) {
+      throw new InvalidURLError(`port '${parsed.port}' is not allowed`);
+    }
   }
 
   return parsed.toString();
